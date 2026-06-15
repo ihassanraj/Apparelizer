@@ -1,0 +1,12 @@
+/*
+Theme Name: Apparelizer Child
+Description: Apparelizer child theme of Storefront. Presentation layer only — all business logic lives in the pm-product-variants, pm-quote-calculator, and pm-designer plugins.
+Author: Apparelizer
+Template: storefront
+Version: 0.2.0
+Requires PHP: 8.1
+Text Domain: apparelizer
+*/
+
+/* Token definitions live in assets/css/tokens.css and load before this file. */
+/* Page-specific styles live in assets/css/*.css. Keep this file empty of rules. */

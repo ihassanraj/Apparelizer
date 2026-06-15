@@ -1,0 +1,255 @@
+/*
+ * Checkout page — branded form fields, totals, place-order CTA,
+ * product-image column for the review-order template.
+ *
+ * Loaded only on is_checkout() via inc/enqueue.php.
+ *
+ * Extracted from header-footer.css in Phase 2 cleanup (2026-06-04) —
+ * preserved verbatim so the visual output is unchanged.
+ *
+ * @package Apparelizer_Child
+ */
+
+
+/* ============================================================
+   Checkout — branded form fields, totals table, place-order button,
+   plus the new product-image column wired via the template override.
+   ============================================================ */
+
+.woocommerce-checkout {
+	font-family: var(--pm-font-sans);
+	color: var(--pm-color-ink);
+}
+
+.woocommerce-checkout h3,
+.woocommerce-checkout #order_review_heading {
+	font-family: var(--pm-font-sans);
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--pm-color-ink);
+	margin: 0 0 16px;
+}
+
+.woocommerce-checkout .form-row label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pm-color-ink);
+	margin-bottom: 6px;
+}
+
+.woocommerce-checkout .form-row input[type="text"],
+.woocommerce-checkout .form-row input[type="email"],
+.woocommerce-checkout .form-row input[type="tel"],
+.woocommerce-checkout .form-row input[type="number"],
+.woocommerce-checkout .form-row input[type="password"],
+.woocommerce-checkout .form-row select,
+.woocommerce-checkout .form-row textarea,
+.woocommerce-checkout .select2-container .select2-selection--single {
+	width: 100% !important;
+	padding: 10px 12px !important;
+	background: var(--pm-color-surface) !important;
+	border: 1px solid var(--pm-color-border) !important;
+	border-radius: var(--pm-radius-sm) !important;
+	font-family: var(--pm-font-sans) !important;
+	font-size: 14px !important;
+	color: var(--pm-color-ink) !important;
+	min-height: 44px !important;
+	box-shadow: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.woocommerce-checkout .form-row input:focus,
+.woocommerce-checkout .form-row select:focus,
+.woocommerce-checkout .form-row textarea:focus,
+.woocommerce-checkout .select2-container--open .select2-selection--single {
+	border-color: var(--pm-color-accent) !important;
+	box-shadow: 0 0 0 3px rgba(30, 99, 208, 0.15) !important;
+	outline: none !important;
+}
+
+/* Select2 (country/state dropdown) — match height + border */
+.woocommerce-checkout .select2-container .select2-selection--single {
+	height: 44px !important;
+	display: flex !important;
+	align-items: center;
+}
+
+.woocommerce-checkout .select2-container .select2-selection--single .select2-selection__rendered {
+	line-height: 44px !important;
+	padding-left: 0 !important;
+}
+
+.woocommerce-checkout .select2-container .select2-selection--single .select2-selection__arrow {
+	height: 44px !important;
+}
+
+/* Place Order button — full-width black CTA matching cart's checkout button */
+.woocommerce-checkout #place_order,
+.woocommerce-checkout button.alt {
+	display: block !important;
+	width: 100% !important;
+	padding: 16px 20px !important;
+	background: var(--pm-color-ink) !important;
+	color: var(--pm-color-surface) !important;
+	border: 0 !important;
+	border-radius: var(--pm-radius-sm) !important;
+	font-family: var(--pm-font-sans) !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	min-height: 52px !important;
+	cursor: pointer !important;
+	transition: background 0.15s ease !important;
+}
+
+.woocommerce-checkout #place_order:hover,
+.woocommerce-checkout button.alt:hover {
+	background: var(--pm-color-ink-hover) !important;
+	color: var(--pm-color-surface) !important;
+}
+
+/* Order review totals box — match cart-totals styling */
+.woocommerce-checkout .woocommerce-checkout-review-order {
+	background: var(--pm-color-surface);
+	border: 1px solid var(--pm-color-border);
+	border-radius: var(--pm-radius-md);
+	padding: 24px;
+	box-shadow: var(--pm-shadow-sm);
+}
+
+.woocommerce-checkout .shop_table {
+	width: 100%;
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+.woocommerce-checkout .shop_table th,
+.woocommerce-checkout .shop_table td {
+	padding: 12px 0;
+	border-bottom: 1px solid var(--pm-color-border);
+	font-family: var(--pm-font-sans);
+	font-size: 14px;
+	color: var(--pm-color-ink);
+	text-align: left;
+}
+
+.woocommerce-checkout .shop_table thead th {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--pm-color-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.woocommerce-checkout .shop_table tfoot th,
+.woocommerce-checkout .shop_table tfoot td {
+	font-weight: 600;
+	color: var(--pm-color-ink);
+}
+
+.woocommerce-checkout .shop_table .order-total th,
+.woocommerce-checkout .shop_table .order-total td {
+	font-size: 17px;
+	font-weight: 700;
+	border-bottom: 0;
+	padding-top: 16px;
+}
+
+.woocommerce-checkout .shop_table .product-total,
+.woocommerce-checkout .shop_table .cart-subtotal td,
+.woocommerce-checkout .shop_table .order-total td {
+	text-align: right;
+}
+
+/* Product image column in the checkout review.
+   QA round 24 (2026-06-05) — flex moved to .pm-checkout-row__flex
+   (inner div) so the <td> keeps native table-cell width logic. The
+   <td> takes a generous explicit width so the product column doesn't
+   shrink to its content's natural size when the table-layout algorithm
+   is `auto`. */
+.pm-checkout-row__name {
+	width: 100%;          /* eats all the room not claimed by .product-total */
+	vertical-align: top;
+}
+
+.woocommerce-checkout .shop_table .product-total {
+	width: 1%;            /* table layout: shrink-wraps to right-aligned price */
+	white-space: nowrap;
+	vertical-align: top;
+}
+
+.pm-checkout-row__flex {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	min-width: 0;
+}
+
+.pm-checkout-row__thumb {
+	width: 56px;
+	height: 70px;
+	flex-shrink: 0;
+	background: var(--pm-color-input-bg);
+	border: var(--pm-thumb-frame-border);
+	border-radius: var(--pm-radius-sm);
+	box-shadow: var(--pm-thumb-frame-shadow);
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pm-checkout-row__thumb img,
+.pm-checkout-row__thumb .pm-cart-thumb {
+	width: 100% !important;
+	height: 100% !important;
+	max-width: 100% !important;
+	max-height: 100% !important;
+	object-fit: contain !important;
+	display: block;
+}
+
+.pm-checkout-row__info {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	flex: 1;
+}
+
+.pm-checkout-row__info strong {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--pm-color-ink);
+	line-height: 1.3;
+}
+
+.pm-checkout-row__qty {
+	font-size: 13px;
+	color: var(--pm-color-muted);
+}
+
+.pm-checkout-row .variation,
+.pm-checkout-row .wc-item-meta {
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+	color: var(--pm-color-muted);
+}
+
+.pm-checkout-row .variation p,
+.pm-checkout-row .wc-item-meta li {
+	margin: 0 0 2px;
+	padding: 0;
+}
+
+.pm-checkout-row .variation p strong,
+.pm-checkout-row .wc-item-meta li strong {
+	font-weight: 600;
+	color: var(--pm-color-ink);
+	font-size: 12px;
+}
+

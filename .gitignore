@@ -1,0 +1,28 @@
+.DS_Store
+Thumbs.db
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local automation and agent state
+.agents/
+.claude/
+.codex/
+agentdb.rvf
+agentdb.rvf.lock
+ruvector.db
+skills-lock.json
+
+# Dependencies/build output if added later
+/node_modules/
+/vendor/
+/dist/
+/build/
+
+# WordPress runtime uploads/cache should not be committed here
+uploads/
+cache/
+upgrade/

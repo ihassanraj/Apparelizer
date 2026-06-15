@@ -1,0 +1,143 @@
+/* Apparelizer admin dashboard. */
+
+.apparelizer-dashboard {
+	max-width: 1180px;
+}
+
+.apparelizer-dashboard__intro {
+	max-width: 760px;
+	color: #50575e;
+	font-size: 14px;
+}
+
+.apparelizer-dashboard__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+	gap: 16px;
+	align-items: start;
+	margin-top: 16px;
+}
+
+.apparelizer-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	padding: 16px 20px;
+}
+
+.apparelizer-card--wide {
+	grid-column: 1 / -1;
+}
+
+.apparelizer-card + .apparelizer-card--wide {
+	margin-top: 16px;
+}
+
+.apparelizer-card__header h2 {
+	margin: 0 0 12px;
+	font-size: 16px;
+	line-height: 1.3;
+}
+
+.apparelizer-setup {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+}
+
+.apparelizer-setup li {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+	padding: 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+
+.apparelizer-setup li.is-complete {
+	background: #fbfffc;
+}
+
+.apparelizer-setup__body strong,
+.apparelizer-setup__body span {
+	display: block;
+}
+
+.apparelizer-setup__body strong {
+	color: #1d2327;
+}
+
+.apparelizer-setup__body span {
+	margin-top: 2px;
+	color: #646970;
+}
+
+.apparelizer-setup__action {
+	min-width: 104px;
+	text-align: right;
+}
+
+.apparelizer-checks th:first-child,
+.apparelizer-products th:first-child {
+	width: 24%;
+}
+
+.apparelizer-status {
+	display: inline-block;
+	min-width: 58px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.apparelizer-status--good {
+	background: #edfaef;
+	color: #00863c;
+}
+
+.apparelizer-status--bad {
+	background: #fff5f5;
+	color: #b32d2e;
+}
+
+.apparelizer-links {
+	margin: 0;
+}
+
+.apparelizer-links li {
+	margin: 0 0 12px;
+}
+
+.apparelizer-links a {
+	display: block;
+	font-weight: 600;
+}
+
+.apparelizer-links span,
+.apparelizer-muted {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+	.apparelizer-dashboard__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.apparelizer-setup li {
+		grid-template-columns: 1fr;
+	}
+
+	.apparelizer-setup__action {
+		text-align: left;
+	}
+}

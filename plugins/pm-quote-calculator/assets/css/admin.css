@@ -1,0 +1,70 @@
+/* Plugin C admin — pricing-rules editor. */
+
+.pm-quote-wrap .pm-quote-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	padding: 16px 20px;
+	margin: 16px 0;
+	max-width: 880px;
+}
+
+.pm-quote-wrap .pm-quote-card h2 {
+	margin-top: 0;
+	font-size: 16px;
+}
+
+.pm-quote-wrap .pm-quote-card p.description {
+	font-style: normal;
+	color: #50575e;
+	margin: 0 0 12px;
+}
+
+.pm-quote-wrap .pm-quote-card--meta {
+	background: #f6f7f7;
+}
+
+.pm-quote-wrap .pm-quote-card--meta ul {
+	margin: 0;
+	padding-left: 1.4em;
+	list-style: disc;
+}
+
+.pm-quote-wrap table.pm-quote-tiers,
+.pm-quote-wrap table.pm-quote-colors {
+	max-width: 700px;
+	margin-bottom: 12px;
+}
+
+.pm-quote-wrap table.pm-quote-tiers th.pm-col-min,
+.pm-quote-wrap table.pm-quote-tiers th.pm-col-max,
+.pm-quote-wrap table.pm-quote-tiers th.pm-col-price {
+	width: 160px;
+}
+
+.pm-quote-wrap table.pm-quote-tiers th.pm-col-actions {
+	width: 100px;
+}
+
+.pm-quote-wrap table.pm-quote-tiers input[type="number"],
+.pm-quote-wrap table.pm-quote-colors input[type="number"] {
+	width: 110px;
+}
+
+.pm-quote-wrap .button-link-delete.pm-quote-remove-tier {
+	color: #b32d2e;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	padding: 4px 0;
+	text-decoration: underline;
+}
+
+.pm-quote-wrap .button-link-delete.pm-quote-remove-tier:hover {
+	color: #8a0808;
+}
+
+.pm-quote-wrap .submit {
+	padding-top: 0;
+	margin-top: 0;
+}
